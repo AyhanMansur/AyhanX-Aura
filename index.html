@@ -11,6 +11,29 @@
 <body>
 <nav id="nav" class="glass" aria-label="منوی اصلی"></nav>
 <div id="more" class="glass pop" role="menu" aria-label="منوهای بیشتر"></div>
+<div id="login" class="login" hidden>
+  <div class="login-bg" aria-hidden="true"></div>
+  <div class="login-orb o1" aria-hidden="true"></div>
+  <div class="login-orb o2" aria-hidden="true"></div>
+  <div class="login-card">
+    <div class="login-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.8"/><rect x="14" y="3" width="7" height="5" rx="1.8"/><rect x="14" y="12" width="7" height="9" rx="1.8"/><rect x="3" y="16" width="7" height="5" rx="1.8"/></svg>
+    </div>
+    <h1>دفتر درآمد</h1>
+    <p class="mu">به داشبورد مالی فریلنسر خوش آمدید</p>
+    <form id="lf">
+      <div class="pw-wrap">
+        <input type="password" id="lpw" autocomplete="off" aria-label="رمز دسترسی" placeholder="رمز دسترسی">
+        <button type="button" id="ltoggle" class="pw-toggle" aria-label="نمایش رمز">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button class="login-submit" type="submit">ورود</button>
+      <small class="err" id="ler" role="alert"></small>
+    </form>
+    <p class="login-foot mu">داده‌ها فقط روی سرور شما نگهداری می‌شود</p>
+  </div>
+</div>
 <main id="main" tabindex="-1"><p class="mu">در حال بارگذاری…</p></main>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <dialog id="cf"></dialog>

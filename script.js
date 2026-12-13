@@ -274,7 +274,8 @@
       let r;
       try { r = await fetch("/api/data", { headers: hdr(), cache: "no-store" }); } catch { return; }
       if (r.status === 401) {
-        const p = prompt("رمز دسترسی را وارد کنید");
+        const hadPw = !!localStorage.getItem(PWK);
+        const p = await askPassword(hadPw ? "رمز نادرست است. دوباره تلاش کنید." : "");
         if (p === null) return;
         localStorage.setItem(PWK, p);
         continue;
@@ -288,6 +289,51 @@
       }
       return;
     }
+  }
+  function askPassword(errMsg = "") {
+    const el = $("#login");
+    const inp = $("#lpw");
+    const err = $("#ler");
+    const card = el.querySelector(".login-card");
+    el.hidden = false;
+    inp.type = "password";
+    inp.value = "";
+    err.textContent = errMsg;
+    if (errMsg) {
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    }
+    inp.focus();
+    const fail = (msg) => {
+      err.textContent = msg;
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+    };
+    $("#ltoggle").onclick = () => {
+      inp.type = inp.type === "password" ? "text" : "password";
+      inp.focus();
+    };
+    return new Promise((resolve) => {
+      const done = (ok) => {
+        el.hidden = true;
+        $("#lf").onsubmit = null;
+        $("#ltoggle").onclick = null;
+        resolve(ok ? inp.value : null);
+      };
+      $("#lf").onsubmit = (e) => {
+        e.preventDefault();
+        if (!inp.value) {
+          fail("رمز را وارد کنید");
+          return;
+        }
+        done(true);
+      };
+      inp.onkeydown = (e) => {
+        if (e.key === "Escape") done(false);
+      };
+    });
   }
   function save() {
     if (mem) return;
@@ -859,6 +905,7 @@
   <div class="set" style="display:block"><strong>بازگردانی نسخه‌ی پشتیبان</strong><p class="mu" style="margin:2px 0 10px;font-size:13px">فایل JSON را انتخاب کنید یا محتوای آن را جای‌گذاری کنید. با این کار همه‌ی اطلاعات فعلی جایگزین می‌شود.</p>
    <input type="file" accept=".json,application/json" id="impf" aria-label="فایل پشتیبان"><textarea class="big" id="imp" dir="ltr" aria-label="محتوای JSON پشتیبان" placeholder="JSON پشتیبان را اینجا جای‌گذاری کنید" style="margin-top:8px"></textarea><div class="acts"><button class="btn pr" data-a="import">بازگردانی</button></div></div>
   <div class="set"><div><strong>داده‌ی نمونه</strong><p>چند مشتری، پروژه و پرداخت نمونه اضافه می‌کند تا برنامه را امتحان کنید. بعداً می‌توانید حذفشان کنید.</p></div><div>${dm_ ? '<button class="btn" data-a="undemo">حذف داده‌ی نمونه</button>' : '<button class="btn" data-a="demo">افزودن داده‌ی نمونه</button>'}</div></div>
+  <div class="set"><div><strong>قفل کردن</strong><p>رمز را پاک می‌کند و صفحه را قفل می‌کند تا ورود دوباره لازم شود.</p></div><button class="btn" data-a="lock">قفل</button></div>
   <div class="set"><div><strong>حذف همه‌ی اطلاعات</strong><p>${fa(n)} رکورد ذخیره شده است. این کار قابل بازگشت نیست.</p></div><button class="btn dg" data-a="clear">حذف همه</button></div></div>`
       );
     },
@@ -1186,6 +1233,13 @@
         render();
         toast("داده‌ی نمونه حذف شد");
       }
+    } else if (a === "lock") {
+      localStorage.removeItem(PWK);
+      synced = false;
+      askPassword().then((p) => {
+        if (p !== null) localStorage.setItem(PWK, p);
+        pull();
+      });
     } else if (a === "clear") {
       if (
         await ask(
