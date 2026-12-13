@@ -8,7 +8,7 @@ const DATA_DIR = process.env.DATA_DIR || "/data";
 const FILE = path.join(DATA_DIR, "data.json");
 const PASSWORD = process.env.ACCESS_PASSWORD || "";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8" };
-const STATIC = new Set(["index.html", "script.js", "style.css"]);
+const STATIC = new Set(["index.html", "script.js", "style.css", "login.html", "login.js"]);
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 

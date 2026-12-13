@@ -274,11 +274,8 @@
       let r;
       try { r = await fetch("/api/data", { headers: hdr(), cache: "no-store" }); } catch { return; }
       if (r.status === 401) {
-        const hadPw = !!localStorage.getItem(PWK);
-        const p = await askPassword(hadPw ? "رمز نادرست است. دوباره تلاش کنید." : "");
-        if (p === null) return;
-        localStorage.setItem(PWK, p);
-        continue;
+        location.replace("login.html");
+        return;
       }
       if (r.status === 204) { synced = true; push(); return; }
       if (r.ok) {
@@ -289,51 +286,6 @@
       }
       return;
     }
-  }
-  function askPassword(errMsg = "") {
-    const el = $("#login");
-    const inp = $("#lpw");
-    const err = $("#ler");
-    const card = el.querySelector(".login-card");
-    el.hidden = false;
-    inp.type = "password";
-    inp.value = "";
-    err.textContent = errMsg;
-    if (errMsg) {
-      card.classList.remove("shake");
-      void card.offsetWidth;
-      card.classList.add("shake");
-    }
-    inp.focus();
-    const fail = (msg) => {
-      err.textContent = msg;
-      card.classList.remove("shake");
-      void card.offsetWidth;
-      card.classList.add("shake");
-    };
-    $("#ltoggle").onclick = () => {
-      inp.type = inp.type === "password" ? "text" : "password";
-      inp.focus();
-    };
-    return new Promise((resolve) => {
-      const done = (ok) => {
-        el.hidden = true;
-        $("#lf").onsubmit = null;
-        $("#ltoggle").onclick = null;
-        resolve(ok ? inp.value : null);
-      };
-      $("#lf").onsubmit = (e) => {
-        e.preventDefault();
-        if (!inp.value) {
-          fail("رمز را وارد کنید");
-          return;
-        }
-        done(true);
-      };
-      inp.onkeydown = (e) => {
-        if (e.key === "Escape") done(false);
-      };
-    });
   }
   function save() {
     if (mem) return;
@@ -1236,10 +1188,7 @@
     } else if (a === "lock") {
       localStorage.removeItem(PWK);
       synced = false;
-      askPassword().then((p) => {
-        if (p !== null) localStorage.setItem(PWK, p);
-        pull();
-      });
+      location.replace("login.html");
     } else if (a === "clear") {
       if (
         await ask(
@@ -1364,6 +1313,12 @@
       render();
     } else syncNav();
   });
+  // auth gate: if the server demands a password and we don't have one, go to the login page
+  if (!localStorage.getItem(PWK)) {
+    fetch("/api/data", { headers: { "X-Access-Password": "" }, cache: "no-store" }).then((r) => {
+      if (r.status === 401) location.replace("login.html");
+    }).catch(() => {});
+  }
   S = load();
   buildNav();
   render();
