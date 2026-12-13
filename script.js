@@ -256,10 +256,44 @@
       return empty();
     }
   }
+  /* ---------- server sync ---------- */
+  const PWK = KEY + ".pw";
+  let pushT, synced = false;
+  const hdr = () => ({ "X-Access-Password": localStorage.getItem(PWK) || "" });
+  function push() {
+    if (!synced) return;
+    clearTimeout(pushT);
+    pushT = setTimeout(() => {
+      fetch("/api/data", { method: "PUT", headers: { ...hdr(), "Content-Type": "application/json" }, body: JSON.stringify(S), keepalive: true })
+        .then((r) => { if (!r.ok) toast("ذخیره روی سرور ممکن نشد.", "er"); })
+        .catch(() => toast("ذخیره روی سرور ممکن نشد.", "er"));
+    }, 600);
+  }
+  async function pull() {
+    for (let i = 0; i < 3; i++) {
+      let r;
+      try { r = await fetch("/api/data", { headers: hdr(), cache: "no-store" }); } catch { return; }
+      if (r.status === 401) {
+        const p = prompt("رمز دسترسی را وارد کنید");
+        if (p === null) return;
+        localStorage.setItem(PWK, p);
+        continue;
+      }
+      if (r.status === 204) { synced = true; push(); return; }
+      if (r.ok) {
+        try { S = clean(await r.json()); } catch { return; }
+        synced = true;
+        try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+        render();
+      }
+      return;
+    }
+  }
   function save() {
     if (mem) return;
     try {
       localStorage.setItem(KEY, JSON.stringify(S));
+      push();
     } catch {
       mem = true;
       toast("ذخیره در حافظه‌ی مرورگر ممکن نشد.", "er");
@@ -818,7 +852,7 @@
       return (
         head("تنظیمات") +
         `<div class="pn">
-  <div class="set"><div><strong>محل ذخیره‌سازی</strong><p>${mem ? "حافظه‌ی مرورگر در دسترس نیست و اطلاعات فقط تا بسته شدن این صفحه می‌ماند." : "اطلاعات با localStorage در همین مرورگر ذخیره می‌شود. همگام‌سازی ابری یا دسترسی از چند دستگاه وجود ندارد؛ پس مرتب نسخه‌ی پشتیبان بگیرید."}</p></div></div>
+  <div class="set"><div><strong>محل ذخیره‌سازی</strong><p>${mem ? "حافظه‌ی مرورگر در دسترس نیست و اطلاعات فقط تا بسته شدن این صفحه می‌ماند." : "اطلاعات روی سرور ذخیره و بین دستگاه‌ها همگام می‌شود (یک نسخه‌ی محلی هم در مرورگر نگه داشته می‌شود). پشتیبان‌گیری مرتب توصیه می‌شود."}</p></div></div>
   <div class="set"><div><strong>واحد پول</strong><p>واحد پول برنامه ریال ایران است و هیچ تبدیلی به تومان یا ارز دیگر انجام نمی‌شود.</p></div></div>
   ${lg.length ? `<div class="set"><div><strong>رکوردهای غیر ریالی</strong><p>${lg.map((c) => `${c}: ${fa(cnt(c))} رکورد`).join("، ")}. این رکوردها بدون تبدیل و دست‌نخورده نگه داشته شده‌اند و در گزارش‌ها جداگانه می‌آیند. برای تعیین تکلیف، ابتدا نسخه‌ی پشتیبان بگیرید؛ سپس هر رکورد را باز کنید، مبلغ ریالی را خودتان وارد کنید و واحد پول را روی ریال بگذارید.</p></div><button class="btn" data-a="legacy">نمایش در تراکنش‌ها</button></div>` : ""}
   <div class="set"><div><strong>دریافت نسخه‌ی پشتیبان</strong><p>همه‌ی اطلاعات را به‌صورت JSON دریافت کنید.</p></div><button class="btn" data-a="export">دریافت</button></div>
@@ -1279,6 +1313,7 @@
   S = load();
   buildNav();
   render();
+  pull();
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
     syncNav();
     requestAnimationFrame(() => $("#nav").classList.add("ready"));
