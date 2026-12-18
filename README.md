@@ -1,5 +1,5 @@
 <div align="center">
-<img width="1919" height="1079" alt="Screenshot 2026-12-18 042729" src="https://github.com/user-attachments/assets/af834eea-da9c-41b8-9a09-8544b53fbd0d" />
+<img width="1919" height="1079" alt="Screenshot 2026-12-18 042729" src="https://github-production-user-asset-6210df.s3.amazonaws.com/190759746/747534520-af834eea-da9c-41b8-9a09-8544b53fbd0d.png?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAVCODYLSA53PQK4ZA%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261218T232511Z&X-Amz-Expires=300&X-Amz-Signature=52ea47574339b1c9074abc478e3cdd7a250763ce07fa81e8daf2740e1ae91fcb&X-Amz-SignedHeaders=host&response-content-type=image%2Fpng" />
 <a href="https://github.com/AyhanMansur/AyhanX-Aura">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=24C6DC&center=true&vCenter=true&width=700&lines=%D8%AF%D9%81%D8%AA%D8%B1+%D8%AF%D8%B1%D8%A2%D9%85%D8%AF+%7C+Income+Ledger;Freelancer+finance+tracker;Jalali+calendar+%7C+Rial+%28IRR%29;Node.js+%7C+Zero+dependencies" alt="Typing animation"/>
 </a>
