@@ -1,5 +1,5 @@
 <div align="center">
-
+<img width="1919" height="1079" alt="Screenshot 2026-12-18 042729" src="https://github.com/user-attachments/assets/af834eea-da9c-41b8-9a09-8544b53fbd0d" />
 <a href="https://github.com/AyhanMansur/AyhanX-Aura">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1200&color=24C6DC&center=true&vCenter=true&width=700&lines=%D8%AF%D9%81%D8%AA%D8%B1+%D8%AF%D8%B1%D8%A2%D9%85%D8%AF+%7C+Income+Ledger;Freelancer+finance+tracker;Jalali+calendar+%7C+Rial+%28IRR%29;Node.js+%7C+Zero+dependencies" alt="Typing animation"/>
 </a>
