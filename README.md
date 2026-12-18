@@ -6,10 +6,8 @@
 
 <br/>
 
-[![Node.js](https://img.shields.io/badge/Node.js-Server-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
-[![Dependencies](https://img.shields.io/badge/Dependencies-0-brightgreen)](package.json)
 [![Frontend](https://img.shields.io/badge/Frontend-Vanilla%20JS-F7DF1E?logo=javascript&logoColor=black)](script.js)
-[![RTL](https://img.shields.io/badge/UI-Persian%20%7C%20RTL-24C6DC)](index.html)
+[![Railway](https://img.shields.io/badge/Deploy-Railway-0B0D0E?logo=railway)](https://railway.app)
 [![Star](https://img.shields.io/github/stars/AyhanMansur/AyhanX-Aura?style=social)](https://github.com/AyhanMansur/AyhanX-Aura/)
 [![Fork](https://img.shields.io/github/forks/AyhanMansur/AyhanX-Aura?style=social)](https://github.com/AyhanMansur/AyhanX-Aura/)
 
